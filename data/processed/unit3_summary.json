@@ -1,0 +1,96 @@
+{
+  "n_drugs": 16,
+  "n_events": 12,
+  "n_cases": 3000,
+  "matrix_shape": [
+    16,
+    12
+  ],
+  "cube_shape": [
+    16,
+    16,
+    12
+  ],
+  "cube_total": 27685,
+  "prior_alpha": 3.0252982431561644,
+  "prior_beta": 3.1576623055444117,
+  "benchmark": {
+    "n_elements": 38400,
+    "python_loop_sec": 0.012528184999609948,
+    "ufunc_sec": 7.426999945892021e-05,
+    "speedup": 168.68432867754987
+  },
+  "is_numpy_ufunc": false,
+  "top_10_ebgm": [
+    {
+      "drug": "AMOXICILLIN",
+      "event": "ANAPHYLACTIC SHOCK",
+      "observed": 28,
+      "expected": 2.7638,
+      "EBGM": 5.2395
+    },
+    {
+      "drug": "DIGOXIN",
+      "event": "BRADYCARDIA",
+      "observed": 38,
+      "expected": 5.3886,
+      "EBGM": 4.8004
+    },
+    {
+      "drug": "METFORMIN",
+      "event": "HYPOGLYCAEMIA",
+      "observed": 158,
+      "expected": 38.2761,
+      "EBGM": 3.8863
+    },
+    {
+      "drug": "AMIODARONE",
+      "event": "BRADYCARDIA",
+      "observed": 30,
+      "expected": 5.7019,
+      "EBGM": 3.7276
+    },
+    {
+      "drug": "SIMVASTATIN",
+      "event": "RHABDOMYOLYSIS",
+      "observed": 190,
+      "expected": 60.4446,
+      "EBGM": 3.0349
+    },
+    {
+      "drug": "FUROSEMIDE",
+      "event": "ACUTE KIDNEY INJURY",
+      "observed": 23,
+      "expected": 8.0627,
+      "EBGM": 2.3195
+    },
+    {
+      "drug": "OMEPRAZOLE",
+      "event": "ACUTE KIDNEY INJURY",
+      "observed": 41,
+      "expected": 16.4497,
+      "EBGM": 2.2453
+    },
+    {
+      "drug": "IBUPROFEN",
+      "event": "ACUTE KIDNEY INJURY",
+      "observed": 51,
+      "expected": 24.3965,
+      "EBGM": 1.9607
+    },
+    {
+      "drug": "ATORVASTATIN",
+      "event": "RHABDOMYOLYSIS",
+      "observed": 75,
+      "expected": 39.4522,
+      "EBGM": 1.8312
+    },
+    {
+      "drug": "WARFARIN",
+      "event": "GASTROINTESTINAL HAEMORRHAGE",
+      "observed": 374,
+      "expected": 204.5932,
+      "EBGM": 1.8148
+    }
+  ]
+}
