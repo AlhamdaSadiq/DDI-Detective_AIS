@@ -11,7 +11,7 @@ Model Family:                 Poisson   Df Model:                           14
 Link Function:                    Log   Scale:                          1.0000
 Method:                          IRLS   Log-Likelihood:                -248.84
 Date:                Tue, 01 Dec 2026   Deviance:                       259.96
-Time:                        15:13:43   Pearson chi2:                     433.
+Time:                        15:34:47   Pearson chi2:                     433.
 No. Iterations:                     7   Pseudo R-squ. (CS):              1.000
 Covariance Type:            nonrobust                                         
 ============================================================================================================

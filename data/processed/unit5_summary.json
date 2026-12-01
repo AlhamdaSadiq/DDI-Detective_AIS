@@ -1,0 +1,50 @@
+{
+  "parquet_path": "/workspaces/DDI-Detective_AIS/data/processed/adverse_events.parquet",
+  "spark": {
+    "engine": "pandas_fallback (pyspark not installed)",
+    "n_rows": 1175,
+    "wall_sec": 0.06,
+    "sample": [
+      {
+        "drug_A": "IBUPROFEN",
+        "drug_B": "WARFARIN",
+        "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+        "co_reports": 90
+      },
+      {
+        "drug_A": "ASPIRIN",
+        "drug_B": "WARFARIN",
+        "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+        "co_reports": 66
+      },
+      {
+        "drug_A": "SIMVASTATIN",
+        "drug_B": "WARFARIN",
+        "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+        "co_reports": 59
+      },
+      {
+        "drug_A": "METFORMIN",
+        "drug_B": "WARFARIN",
+        "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+        "co_reports": 59
+      },
+      {
+        "drug_A": "ASPIRIN",
+        "drug_B": "SIMVASTATIN",
+        "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+        "co_reports": 50
+      }
+    ]
+  },
+  "wheel": {
+    "status": "ok",
+    "wheel": "/workspaces/DDI-Detective_AIS/dist/pharmacovigilance-0.1.0-py3-none-any.whl",
+    "size_bytes": 21809
+  },
+  "ddi_model": {
+    "framework": "none",
+    "error": "dataset build failed: insufficient samples per class: pos=120 neg=0",
+    "train_sec": 1.1
+  }
+}

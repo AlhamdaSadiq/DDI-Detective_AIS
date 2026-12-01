@@ -16,9 +16,9 @@
   "prior_beta": 3.1576623055444117,
   "benchmark": {
     "n_elements": 38400,
-    "python_loop_sec": 0.012528184999609948,
-    "ufunc_sec": 7.426999945892021e-05,
-    "speedup": 168.68432867754987
+    "python_loop_sec": 0.011717080999915197,
+    "ufunc_sec": 7.406999975501094e-05,
+    "speedup": 158.1892944332367
   },
   "is_numpy_ufunc": false,
   "top_10_ebgm": [

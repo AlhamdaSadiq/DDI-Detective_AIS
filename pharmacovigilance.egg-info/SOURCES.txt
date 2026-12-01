@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+pharmacovigilance/common.py
+pharmacovigilance/unit1.py
+pharmacovigilance/unit2.py
+pharmacovigilance/unit3.py
+pharmacovigilance/unit4.py
+pharmacovigilance/unit5.py
+pharmacovigilance.egg-info/PKG-INFO
+pharmacovigilance.egg-info/SOURCES.txt
+pharmacovigilance.egg-info/dependency_links.txt
+pharmacovigilance.egg-info/requires.txt
+pharmacovigilance.egg-info/top_level.txt
