@@ -107,9 +107,10 @@ def add_disproportionality_metrics(
     out["PRR_CI_low"]  = np.exp(np.log(prr) - 1.96 * se_p)
     out["PRR_CI_high"] = np.exp(np.log(prr) + 1.96 * se_p)
 
-    n   = a2 + b2 + c2 + d2
-    num = (n * (np.abs(a2 * d2 - b2 * c2) - n / 2) ** 2).clip(lower=0)
-    den = (a2 + b2) * (c2 + d2) * (a2 + c2) * (b2 + d2)
+    n     = a2 + b2 + c2 + d2
+    inner = np.maximum(np.abs(a2 * d2 - b2 * c2) - n / 2, 0.0)
+    num   = n * inner ** 2
+    den   = (a2 + b2) * (c2 + d2) * (a2 + c2) * (b2 + d2)
     out["PRR_chi2"] = np.where(den > 0, num / den, np.nan)
 
     out["signal_flag"] = (

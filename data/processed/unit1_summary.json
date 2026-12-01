@@ -1,0 +1,130 @@
+{
+  "n_reports": 3000,
+  "n_drugs": 16,
+  "n_events": 12,
+  "n_pairs": 192,
+  "n_signals": 11,
+  "n_failures": 8,
+  "top_10_signals": [
+    {
+      "drug_name_norm": "METFORMIN",
+      "event_term": "HYPOGLYCAEMIA",
+      "a": 158,
+      "PRR_raw": Infinity,
+      "ROR_raw": Infinity,
+      "PRR": 1245.6174,
+      "PRR_chi2": 649.3459,
+      "ROR": 1683.5128,
+      "ROR_CI_low": 104.6463,
+      "ROR_CI_high": 27083.7543
+    },
+    {
+      "drug_name_norm": "AMOXICILLIN",
+      "event_term": "ANAPHYLACTIC SHOCK",
+      "a": 28,
+      "PRR_raw": Infinity,
+      "ROR_raw": Infinity,
+      "PRR": 677.3948,
+      "PRR_chi2": 322.468,
+      "ROR": 771.6601,
+      "ROR_CI_low": 46.9401,
+      "ROR_CI_high": 12685.5229
+    },
+    {
+      "drug_name_norm": "DIGOXIN",
+      "event_term": "BRADYCARDIA",
+      "a": 38,
+      "PRR_raw": 17.4984,
+      "ROR_raw": 21.1648,
+      "PRR": 17.4984,
+      "PRR_chi2": 253.9068,
+      "ROR": 21.1648,
+      "ROR_CI_low": 12.7429,
+      "ROR_CI_high": 35.1528
+    },
+    {
+      "drug_name_norm": "SIMVASTATIN",
+      "event_term": "RHABDOMYOLYSIS",
+      "a": 190,
+      "PRR_raw": 14.2801,
+      "ROR_raw": 20.4044,
+      "PRR": 14.2801,
+      "PRR_chi2": 552.9652,
+      "ROR": 20.4044,
+      "ROR_CI_low": 14.7875,
+      "ROR_CI_high": 28.1548
+    },
+    {
+      "drug_name_norm": "AMIODARONE",
+      "event_term": "BRADYCARDIA",
+      "a": 30,
+      "PRR_raw": 10.8836,
+      "ROR_raw": 12.5493,
+      "PRR": 10.8836,
+      "PRR_chi2": 146.1551,
+      "ROR": 12.5493,
+      "ROR_CI_low": 7.5749,
+      "ROR_CI_high": 20.7906
+    },
+    {
+      "drug_name_norm": "IBUPROFEN",
+      "event_term": "ACUTE KIDNEY INJURY",
+      "a": 51,
+      "PRR_raw": 4.3584,
+      "ROR_raw": 4.6774,
+      "PRR": 4.3584,
+      "PRR_chi2": 64.0966,
+      "ROR": 4.6774,
+      "ROR_CI_low": 3.1193,
+      "ROR_CI_high": 7.0138
+    },
+    {
+      "drug_name_norm": "OMEPRAZOLE",
+      "event_term": "ACUTE KIDNEY INJURY",
+      "a": 41,
+      "PRR_raw": 4.2712,
+      "ROR_raw": 4.6196,
+      "PRR": 4.2712,
+      "PRR_chi2": 59.9448,
+      "ROR": 4.6196,
+      "ROR_CI_low": 3.0534,
+      "ROR_CI_high": 6.9892
+    },
+    {
+      "drug_name_norm": "FUROSEMIDE",
+      "event_term": "ACUTE KIDNEY INJURY",
+      "a": 23,
+      "PRR_raw": 4.0207,
+      "ROR_raw": 4.3922,
+      "PRR": 4.0207,
+      "PRR_chi2": 38.8987,
+      "ROR": 4.3922,
+      "ROR_CI_low": 2.6923,
+      "ROR_CI_high": 7.1653
+    },
+    {
+      "drug_name_norm": "WARFARIN",
+      "event_term": "GASTROINTESTINAL HAEMORRHAGE",
+      "a": 374,
+      "PRR_raw": 3.9699,
+      "ROR_raw": 8.9732,
+      "PRR": 3.9699,
+      "PRR_chi2": 556.871,
+      "ROR": 8.9732,
+      "ROR_CI_low": 7.3543,
+      "ROR_CI_high": 10.9484
+    },
+    {
+      "drug_name_norm": "ATORVASTATIN",
+      "event_term": "RHABDOMYOLYSIS",
+      "a": 75,
+      "PRR_raw": 2.6253,
+      "ROR_raw": 2.963,
+      "PRR": 2.6253,
+      "PRR_chi2": 55.3521,
+      "ROR": 2.963,
+      "ROR_CI_low": 2.2086,
+      "ROR_CI_high": 3.975
+    }
+  ]
+}

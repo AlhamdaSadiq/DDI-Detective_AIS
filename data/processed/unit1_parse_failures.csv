@@ -1,0 +1,9 @@
+case_id,raw_name,reason
+90001,,blank drug name
+90002,   ,blank drug name
+90003,UNKNOWN-COMPOUND-XYZ,not in dictionary
+90004,EXPERIMENTAL-9,not in dictionary
+90005,ASPIRIN EXTRA STRENGTH,not in dictionary
+91001,,missing drug name
+91002,UNKNOWN-COMPOUND-XYZ,not in dictionary
+91003,,blank drug name
