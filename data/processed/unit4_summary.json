@@ -1,0 +1,125 @@
+{
+  "n_records": 2665250,
+  "n_cases": 750000,
+  "n_drugs": 16,
+  "n_events": 12,
+  "n_pairs": 192,
+  "n_signals": 10,
+  "n_perm": 100,
+  "permutation_time_sec": 8.682045690999985,
+  "null_max_mean": 51148.06,
+  "null_max_95pct": 51459.15,
+  "observed_max": 93500.0,
+  "top_10_signals": [
+    {
+      "drug": "AMOXICILLIN",
+      "event": "ANAPHYLACTIC SHOCK",
+      "a": 7000,
+      "PRR": 16.0767,
+      "ROR": 17.1675,
+      "ROR_CI_low": 16.6471,
+      "ROR_CI_high": 17.7041,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "DIGOXIN",
+      "event": "BRADYCARDIA",
+      "a": 9500,
+      "PRR": 8.8346,
+      "ROR": 9.8076,
+      "ROR_CI_low": 9.5751,
+      "ROR_CI_high": 10.0456,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "METFORMIN",
+      "event": "HYPOGLYCAEMIA",
+      "a": 39500,
+      "PRR": 6.2673,
+      "ROR": 7.2014,
+      "ROR_CI_low": 7.1047,
+      "ROR_CI_high": 7.2994,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "AMIODARONE",
+      "event": "BRADYCARDIA",
+      "a": 7500,
+      "PRR": 6.1946,
+      "ROR": 6.6611,
+      "ROR_CI_low": 6.4907,
+      "ROR_CI_high": 6.8361,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "SIMVASTATIN",
+      "event": "RHABDOMYOLYSIS",
+      "a": 47500,
+      "PRR": 4.1366,
+      "ROR": 4.8108,
+      "ROR_CI_low": 4.7547,
+      "ROR_CI_high": 4.8675,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "FUROSEMIDE",
+      "event": "ACUTE KIDNEY INJURY",
+      "a": 5750,
+      "PRR": 3.0429,
+      "ROR": 3.1875,
+      "ROR_CI_low": 3.0994,
+      "ROR_CI_high": 3.2781,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "OMEPRAZOLE",
+      "event": "ACUTE KIDNEY INJURY",
+      "a": 10250,
+      "PRR": 2.7895,
+      "ROR": 2.8992,
+      "ROR_CI_low": 2.8367,
+      "ROR_CI_high": 2.963,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "IBUPROFEN",
+      "event": "ACUTE KIDNEY INJURY",
+      "a": 12750,
+      "PRR": 2.3742,
+      "ROR": 2.4442,
+      "ROR_CI_low": 2.396,
+      "ROR_CI_high": 2.4933,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "WARFARIN",
+      "event": "GASTROINTESTINAL HAEMORRHAGE",
+      "a": 93500,
+      "PRR": 2.0398,
+      "ROR": 2.5176,
+      "ROR_CI_low": 2.4963,
+      "ROR_CI_high": 2.5391,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    },
+    {
+      "drug": "ATORVASTATIN",
+      "event": "RHABDOMYOLYSIS",
+      "a": 18750,
+      "PRR": 2.0298,
+      "ROR": 2.1531,
+      "ROR_CI_low": 2.1187,
+      "ROR_CI_high": 2.1881,
+      "p_value": 0.0099,
+      "q_value": 0.0317
+    }
+  ]
+}

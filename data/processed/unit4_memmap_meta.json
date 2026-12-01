@@ -1,0 +1,40 @@
+{
+  "path": "/workspaces/DDI-Detective_AIS/data/processed/polypharmacy.dat",
+  "n_records": 2665250,
+  "multiplier": 250,
+  "n_cases": 750000,
+  "n_drugs": 16,
+  "n_events": 12,
+  "drug_labels": [
+    "IBUPROFEN",
+    "SIMVASTATIN",
+    "METFORMIN",
+    "CLOPIDOGREL",
+    "WARFARIN",
+    "SERTRALINE",
+    "LISINOPRIL",
+    "ATORVASTATIN",
+    "ACETAMINOPHEN",
+    "DIGOXIN",
+    "AMIODARONE",
+    "ASPIRIN",
+    "LEVOTHYROXINE",
+    "AMOXICILLIN",
+    "OMEPRAZOLE",
+    "FUROSEMIDE"
+  ],
+  "event_labels": [
+    "HYPOGLYCAEMIA",
+    "ANAEMIA",
+    "GASTROINTESTINAL HAEMORRHAGE",
+    "RHABDOMYOLYSIS",
+    "DIZZINESS",
+    "HEADACHE",
+    "RASH",
+    "NAUSEA",
+    "ACUTE KIDNEY INJURY",
+    "ATRIAL FIBRILLATION",
+    "ANAPHYLACTIC SHOCK",
+    "BRADYCARDIA"
+  ]
+}
