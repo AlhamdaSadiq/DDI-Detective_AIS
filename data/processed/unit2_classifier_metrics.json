@@ -1,0 +1,18 @@
+{
+  "n_train": 2250,
+  "n_test": 750,
+  "n_features": 17,
+  "positive_rate": 0.5663333333333334,
+  "roc_auc": 0.6725285067873303,
+  "average_precision": 0.736684972834481,
+  "confusion_matrix": [
+    [
+      236,
+      89
+    ],
+    [
+      207,
+      218
+    ]
+  ]
+}

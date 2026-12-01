@@ -1,0 +1,35 @@
+Formula: count ~ C(event) + has_A + has_B + has_A:has_B
+Top pair: AMOXICILLIN x CLOPIDOGREL
+Candidate pairs modelled: 100
+Significant interactions (p<0.05): 46
+
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                  count   No. Observations:                   48
+Model:                            GLM   Df Residuals:                       33
+Model Family:                 Poisson   Df Model:                           14
+Link Function:                    Log   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -248.84
+Date:                Tue, 01 Dec 2026   Deviance:                       259.96
+Time:                        15:13:43   Pearson chi2:                     433.
+No. Iterations:                     7   Pseudo R-squ. (CS):              1.000
+Covariance Type:            nonrobust                                         
+============================================================================================================
+                                               coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                    4.3434      0.101     43.093      0.000       4.146       4.541
+C(event)[T.ANAEMIA]                          1.8695      0.108     17.314      0.000       1.658       2.081
+C(event)[T.ANAPHYLACTIC SHOCK]              -1.2629      0.214     -5.900      0.000      -1.682      -0.843
+C(event)[T.ATRIAL FIBRILLATION]              1.7662      0.109     16.240      0.000       1.553       1.979
+C(event)[T.BRADYCARDIA]                     -0.3904      0.158     -2.468      0.014      -0.700      -0.080
+C(event)[T.DIZZINESS]                        1.7951      0.109     16.540      0.000       1.582       2.008
+C(event)[T.GASTROINTESTINAL HAEMORRHAGE]     2.0303      0.107     18.993      0.000       1.821       2.240
+C(event)[T.HEADACHE]                         1.8330      0.108     16.934      0.000       1.621       2.045
+C(event)[T.HYPOGLYCAEMIA]                    0.4675      0.128      3.647      0.000       0.216       0.719
+C(event)[T.NAUSEA]                           1.7540      0.109     16.113      0.000       1.541       1.967
+C(event)[T.RASH]                             1.8151      0.108     16.747      0.000       1.603       2.027
+C(event)[T.RHABDOMYOLYSIS]                   0.8979      0.119      7.531      0.000       0.664       1.132
+has_A                                       -2.4120      0.056    -42.980      0.000      -2.522      -2.302
+has_B                                       -1.7217      0.041    -41.656      0.000      -1.803      -1.641
+has_A:has_B                                  0.1094      0.138      0.792      0.428      -0.161       0.380
+============================================================================================================
