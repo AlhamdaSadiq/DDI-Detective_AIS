@@ -3,7 +3,7 @@
   "spark": {
     "engine": "pandas_fallback (pyspark not installed)",
     "n_rows": 1175,
-    "wall_sec": 0.08,
+    "wall_sec": 0.06,
     "sample": [
       {
         "drug_A": "IBUPROFEN",
@@ -40,7 +40,7 @@
   "wheel": {
     "status": "ok",
     "wheel": "/workspaces/DDI-Detective_AIS/dist/pharmacovigilance-0.1.0-py3-none-any.whl",
-    "size_bytes": 22121
+    "size_bytes": 22157
   },
   "ddi_model": {
     "framework": "numpy_fallback (no keras/torch)",
@@ -50,6 +50,6 @@
     "embedding_dim": 4,
     "n_drugs": 16,
     "n_positives": 60,
-    "train_sec": 0.86
+    "train_sec": 0.96
   }
 }

@@ -132,6 +132,7 @@ def _self_test(m2, cube, drug_labels, event_labels, long_df, ebgm_values):
     assert np.isfinite(ebgm_values).any(), "no finite EBGM values"
     print("[self-test] all Unit III invariants passed")
 
+
 def main():
     ap = argparse.ArgumentParser(description="Unit III")
     ap.parse_args()
@@ -192,7 +193,10 @@ def main():
             "ufunc_sec": float(vec_time),
             "speedup": float(loop_time / vec_time) if vec_time > 0 else None,
         },
-        "is_numpy_ufunc": bool(isinstance(ebgm_ufunc, np.ufunc)),
+        "is_numpy_ufunc": bool(getattr(ebgm_ufunc, "ufunc", None) is not None
+                               and isinstance(ebgm_ufunc.ufunc, np.ufunc)),
+        "is_ufunc_like": bool(hasattr(ebgm_ufunc, "nin")),
+        "ufunc_type": type(ebgm_ufunc).__name__,
         "top_10_ebgm": ebgm_df.head(10).round(4).to_dict(orient="records"),
     }
     (PROC_DIR / "unit3_summary.json").write_text(json.dumps(summary, indent=2))
@@ -203,7 +207,8 @@ def main():
           f"ufunc {vec_time*1000:.2f} ms   speedup {loop_time/vec_time:.1f}x")
     print(f"ebgm_ufunc type: {type(ebgm_ufunc).__name__}   "
           f"nin={ebgm_ufunc.nin}  nout={ebgm_ufunc.nout}   "
-          f"is_ufunc_like: {hasattr(ebgm_ufunc, 'nin')}")    print("\nTop 10 by EBGM:")
+          f"is_ufunc_like: {hasattr(ebgm_ufunc, 'nin')}")
+    print("\nTop 10 by EBGM:")
     print(ebgm_df.head(10).to_string(index=False, float_format=lambda x: f"{x:.4f}"))
     print(f"\nArtifacts -> {PROC_DIR}")
 

@@ -16,11 +16,13 @@
   "prior_beta": 3.1576623055444117,
   "benchmark": {
     "n_elements": 38400,
-    "python_loop_sec": 0.011717080999915197,
-    "ufunc_sec": 7.406999975501094e-05,
-    "speedup": 158.1892944332367
+    "python_loop_sec": 0.020194292000269343,
+    "ufunc_sec": 0.00013599199974123621,
+    "speedup": 148.49617653019865
   },
-  "is_numpy_ufunc": false,
+  "is_numpy_ufunc": true,
+  "is_ufunc_like": true,
+  "ufunc_type": "DUFunc",
   "top_10_ebgm": [
     {
       "drug": "AMOXICILLIN",
