@@ -22,6 +22,7 @@ from .common import (
 
 
 class FAERSParser:
+
     def __init__(
         self,
         drug_dictionary: Dict[str, str] = DRUG_DICTIONARY,
@@ -31,25 +32,21 @@ class FAERSParser:
         self.strict = strict
         self.failures: List[Dict] = []
 
-
     def normalize_drug(self, raw, case_id=None) -> str:
         if raw is None or (isinstance(raw, float) and np.isnan(raw)):
             raise DrugNameNormalizationError(raw, "missing drug name", case_id)
         if not str(raw).strip():
             raise DrugNameNormalizationError(raw, "blank drug name", case_id)
-
         key = canonical_key(raw)
         if key not in self.dict_:
             raise DrugNameNormalizationError(raw, "not in dictionary", case_id)
         return self.dict_[key]
 
     def _log(self, exc: DrugNameNormalizationError) -> None:
-       
         self.failures.append(
             {"case_id": exc.case_id, "raw_name": exc.raw_name, "reason": exc.reason}
         )
 
-    
     def parse_csv(self, path) -> pd.DataFrame:
         df = pd.read_csv(path, dtype=str, keep_default_na=False)
         missing = {"primaryid", "drugname", "event", "serious", "receivedate"} - set(df.columns)
@@ -61,7 +58,7 @@ class FAERSParser:
             cid = str(r.primaryid).strip()
             try:
                 drug = self.normalize_drug(r.drugname, cid)
-            except DrugNameNormalizationError as exc:      # <-- handler 1
+            except DrugNameNormalizationError as exc:
                 self._log(exc)
                 if self.strict:
                     raise
@@ -82,7 +79,6 @@ class FAERSParser:
             )
         return pd.DataFrame(rows, columns=SCHEMA)
 
-    
     def parse_xml(self, path) -> pd.DataFrame:
         root = ET.parse(path).getroot()
         reports = root.findall(".//safetyreport")
@@ -99,7 +95,7 @@ class FAERSParser:
             for d in sr.findall(".//drug"):
                 try:
                     drugs.append(self.normalize_drug(d.findtext("medicinalproduct"), cid))
-                except DrugNameNormalizationError as exc:  # <-- handler 2
+                except DrugNameNormalizationError as exc:
                     self._log(exc)
                     if self.strict:
                         raise
@@ -124,9 +120,7 @@ class FAERSParser:
                     )
         return pd.DataFrame(rows, columns=SCHEMA)
 
-    
     def parse(self, csv_paths=(), xml_paths=()) -> pd.DataFrame:
-        """Parse all supplied files, concatenate, de-duplicate."""
         frames = [self.parse_csv(p) for p in csv_paths]
         frames += [self.parse_xml(p) for p in xml_paths]
         if not frames:
@@ -145,9 +139,8 @@ class FAERSParser:
         )
 
 
-
 class DisproportionalityAnalyzer:
-   
+
     def __init__(
         self,
         long_df: pd.DataFrame,
@@ -164,9 +157,7 @@ class DisproportionalityAnalyzer:
             ror_ci_lower_threshold=ror_ci_lower_threshold,
         )
 
-   
     def _build_report_sets(self) -> None:
-       
         self.reports_ = self.df.groupby("case_id", as_index=False).agg(
             serious=("serious", "max"),
             report_date=("report_date", "first"),
@@ -178,17 +169,15 @@ class DisproportionalityAnalyzer:
         self.n_drug_  = self.report_drugs_.groupby("drug_name_norm")["case_id"].nunique()
         self.n_event_ = self.report_events_.groupby("event_term")["case_id"].nunique()
 
-      
         co = self.report_drugs_.merge(self.report_events_, on="case_id")
 
-       
+        self.n_co_ = (
             co.groupby(["drug_name_norm", "event_term"])["case_id"]
               .nunique()
               .rename("a")
               .reset_index()
         )
 
-    
     def compute_signals(self) -> pd.DataFrame:
         self._build_report_sets()
 
@@ -204,18 +193,15 @@ class DisproportionalityAnalyzer:
         pairs = pairs.merge(self.n_co_, on=["drug_name_norm", "event_term"], how="left")
         pairs["a"] = pairs["a"].fillna(0).astype(int)
 
-        
         pairs["b"] = pairs["N_drug"]  - pairs["a"]
         pairs["c"] = pairs["N_event"] - pairs["a"]
         pairs["d"] = self.n_total - pairs["N_drug"] - pairs["N_event"] + pairs["a"]
 
-        
         pairs["PRR_raw"] = (pairs["a"] / (pairs["a"] + pairs["b"])) / \
                            (pairs["c"] / (pairs["c"] + pairs["d"]))
         pairs["ROR_raw"] = (pairs["a"] / pairs["c"]) / \
                            (pairs["b"] / pairs["d"])
 
-        
         pairs = add_disproportionality_metrics(pairs, **self.kw)
 
         return pairs.sort_values(
@@ -223,14 +209,11 @@ class DisproportionalityAnalyzer:
         ).reset_index(drop=True)
 
 
-
 def _self_test(parser: FAERSParser, analyzer: DisproportionalityAnalyzer,
                signals: pd.DataFrame) -> None:
-   
     assert analyzer.n_total > 100, f"too few reports: {analyzer.n_total}"
     assert len(signals) > 50, f"too few drug-event pairs: {len(signals)}"
 
-   
     assert len(parser.failures) >= 5, (
         f"expected >=5 normalization failures, got {len(parser.failures)}"
     )
@@ -238,15 +221,12 @@ def _self_test(parser: FAERSParser, analyzer: DisproportionalityAnalyzer,
     assert any("UNKNOWN" in str(n).upper() for n in bad_names), \
         "expected at least one UNKNOWN-* drug in failures"
 
-   
     assert signals["signal_flag"].sum() >= 1, "no signals flagged"
 
-   
     valid = signals[signals["a"] >= 1]
     assert (valid["PRR"] > 0).all() and np.isfinite(valid["PRR"]).all()
     assert (valid["ROR"] > 0).all() and np.isfinite(valid["ROR"]).all()
 
-    
     warfarin = signals[
         (signals["drug_name_norm"] == "WARFARIN") &
         (signals["event_term"] == "GASTROINTESTINAL HAEMORRHAGE")
@@ -254,19 +234,17 @@ def _self_test(parser: FAERSParser, analyzer: DisproportionalityAnalyzer,
     assert len(warfarin) == 1 and bool(warfarin["signal_flag"].iloc[0]), \
         "WARFARIN -> GI haemorrhage should be a flagged signal"
 
-    print("[self-test] all Unit I invariants passed ✓")
-
+    print("[self-test] all Unit I invariants passed")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Unit I — FAERS-style signal mining")
+    ap = argparse.ArgumentParser(description="Unit I - FAERS-style signal mining")
     ap.add_argument("--regen", action="store_true", help="regenerate sample corpus")
     args = ap.parse_args()
 
     ensure_data(force=args.regen)
     PROC_DIR.mkdir(parents=True, exist_ok=True)
 
-   
     parser  = FAERSParser()
     long_df = parser.parse(csv_paths=[RAW_CSV], xml_paths=[RAW_XML])
     if long_df.empty:
@@ -275,15 +253,12 @@ def main() -> None:
     long_df.to_csv(PROC_DIR / "unit1_long_table.csv", index=False)
     parser.failures_df().to_csv(PROC_DIR / "unit1_parse_failures.csv", index=False)
 
-    
     analyzer = DisproportionalityAnalyzer(long_df)
     signals  = analyzer.compute_signals()
     signals.to_csv(PROC_DIR / "unit1_signal_table.csv", index=False)
 
-    
     _self_test(parser, analyzer, signals)
 
-  
     flagged = signals[signals["signal_flag"]]
     cols = ["drug_name_norm", "event_term", "a",
             "PRR_raw", "ROR_raw", "PRR", "PRR_chi2",
@@ -300,11 +275,9 @@ def main() -> None:
     }
     (PROC_DIR / "unit1_summary.json").write_text(json.dumps(summary, indent=2))
 
-    print("\n=== Unit I — FAERS-style signal mining ===")
-    print(f"Reports: {summary['n_reports']}   Drugs: {summary['n_drugs']}   "
+    print(f"\nReports: {summary['n_reports']}   Drugs: {summary['n_drugs']}   "
           f"Events: {summary['n_events']}   Pairs: {summary['n_pairs']}   "
           f"Signals: {summary['n_signals']}   Failures: {summary['n_failures']}")
-    print("\nTop 10 flagged signals:")
     print(flagged.head(10)[cols].to_string(
         index=False, float_format=lambda x: f"{x:.3f}"))
     print(f"\nArtifacts -> {PROC_DIR}")
