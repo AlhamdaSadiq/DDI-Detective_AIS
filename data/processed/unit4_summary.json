@@ -6,7 +6,7 @@
   "n_pairs": 192,
   "n_signals": 10,
   "n_perm": 100,
-  "permutation_time_sec": 4.572253389000252,
+  "permutation_time_sec": 3.8269877459997588,
   "null_max_mean": 51148.06,
   "null_max_95pct": 51459.15,
   "observed_max": 93500.0,

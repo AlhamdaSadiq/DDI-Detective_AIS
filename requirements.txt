@@ -1,0 +1,17 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+statsmodels>=0.14
+patsy>=0.5
+scikit-learn>=1.4
+matplotlib>=3.8
+numba>=0.59
+pyarrow>=15.0
+build>=1.0
+setuptools>=68
+wheel>=0.42
+
+# Optional — units auto-fallback if absent
+# pyspark>=3.5
+# tensorflow>=2.15
+# torch>=2.2

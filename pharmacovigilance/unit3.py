@@ -201,8 +201,9 @@ def main():
     print(f"Prior (alpha, beta): ({alpha:.4f}, {beta:.4f})")
     print(f"Benchmark ({len(big_obs):,} elements): python loop {loop_time*1000:.2f} ms   "
           f"ufunc {vec_time*1000:.2f} ms   speedup {loop_time/vec_time:.1f}x")
-    print(f"ebgm_ufunc is numpy.ufunc: {isinstance(ebgm_ufunc, np.ufunc)}")
-    print("\nTop 10 by EBGM:")
+    print(f"ebgm_ufunc type: {type(ebgm_ufunc).__name__}   "
+          f"nin={ebgm_ufunc.nin}  nout={ebgm_ufunc.nout}   "
+          f"is_ufunc_like: {hasattr(ebgm_ufunc, 'nin')}")    print("\nTop 10 by EBGM:")
     print(ebgm_df.head(10).to_string(index=False, float_format=lambda x: f"{x:.4f}"))
     print(f"\nArtifacts -> {PROC_DIR}")
 

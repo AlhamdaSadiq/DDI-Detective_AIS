@@ -1,5 +1,6 @@
 README.md
 pyproject.toml
+pharmacovigilance/__init__.py
 pharmacovigilance/common.py
 pharmacovigilance/unit1.py
 pharmacovigilance/unit2.py

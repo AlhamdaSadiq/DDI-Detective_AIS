@@ -134,47 +134,42 @@ def _build_wheel():
             "size_bytes": int(wheel.stat().st_size)}
 
 
-def _build_ddi_dataset(long_df, neg_ratio=2, min_co=2):
+def _build_ddi_dataset(long_df, neg_ratio=2):
     events = long_df[["case_id", "drug_name_norm", "event_term"]].drop_duplicates()
     a = events.rename(columns={"drug_name_norm": "drug_A"})
     b = events.rename(columns={"drug_name_norm": "drug_B"})
     co = a.merge(b, on=["case_id", "event_term"])
     co = co[co["drug_A"] < co["drug_B"]]
     pairs = (co.groupby(["drug_A", "drug_B"]).size()
-               .rename("co_reports").reset_index())
-    if pairs.empty:
-        raise RuntimeError("no co-reported drug pairs found in long table")
+               .rename("co_reports").reset_index()
+               .sort_values("co_reports", ascending=False)
+               .reset_index(drop=True))
+    if len(pairs) < 10:
+        raise RuntimeError(f"too few drug pairs for DDI training: {len(pairs)}")
 
-    positives_df = pairs[pairs["co_reports"] >= min_co]
-    if len(positives_df) < 10:
-        positives_df = pairs.nlargest(max(10, min(30, len(pairs))), "co_reports")
+    n_total = len(pairs)
+    half = n_total // 2
+    pos_pairs_df = pairs.head(half)
+    neg_pairs_df = pairs.tail(half).sample(
+        n=min(len(pairs.tail(half)), half * neg_ratio), random_state=42)
 
     drugs = sorted(long_df["drug_name_norm"].unique())
     drug_to_id = {d: i for i, d in enumerate(drugs)}
     n_drugs = len(drugs)
 
-    pos_pairs = {(drug_to_id[r["drug_A"]], drug_to_id[r["drug_B"]])
-                 for _, r in positives_df.iterrows()}
+    X_pos = np.array(
+        [(drug_to_id[r.drug_A], drug_to_id[r.drug_B]) for r in pos_pairs_df.itertuples()],
+        dtype=np.int32,
+    )
+    X_neg = np.array(
+        [(drug_to_id[r.drug_A], drug_to_id[r.drug_B]) for r in neg_pairs_df.itertuples()],
+        dtype=np.int32,
+    )
+    y_pos = np.ones(len(X_pos), dtype=np.float32)
+    y_neg = np.zeros(len(X_neg), dtype=np.float32)
 
-    rng = np.random.default_rng(42)
-    neg_pairs = set()
-    target_neg = max(len(pos_pairs) * neg_ratio, 20)
-    attempts, budget = 0, 200_000
-    while len(neg_pairs) < target_neg and attempts < budget:
-        a_id = int(rng.integers(0, n_drugs))
-        b_id = int(rng.integers(0, n_drugs))
-        attempts += 1
-        if a_id == b_id:
-            continue
-        pair = (min(a_id, b_id), max(a_id, b_id))
-        if pair not in pos_pairs:
-            neg_pairs.add(pair)
-
-    X_pos = np.array(sorted(pos_pairs), dtype=np.int32)
-    X_neg = (np.array(sorted(neg_pairs), dtype=np.int32) if neg_pairs
-             else np.empty((0, 2), dtype=np.int32))
     X = np.vstack([X_pos, X_neg])
-    y = np.concatenate([np.ones(len(X_pos)), np.zeros(len(X_neg))]).astype(np.float32)
+    y = np.concatenate([y_pos, y_neg])
 
     pos_idx = np.where(y == 1)[0]
     neg_idx = np.where(y == 0)[0]
@@ -183,13 +178,12 @@ def _build_ddi_dataset(long_df, neg_ratio=2, min_co=2):
             f"insufficient samples per class: pos={len(pos_idx)} neg={len(neg_idx)}"
         )
 
+    rng = np.random.default_rng(42)
     rng.shuffle(pos_idx)
     rng.shuffle(neg_idx)
 
-    n_pos_test = max(1, int(round(len(pos_idx) * 0.2)))
-    n_neg_test = max(1, int(round(len(neg_idx) * 0.2)))
-    n_pos_test = min(n_pos_test, len(pos_idx) - 1)
-    n_neg_test = min(n_neg_test, len(neg_idx) - 1)
+    n_pos_test = min(max(1, int(round(len(pos_idx) * 0.2))), len(pos_idx) - 1)
+    n_neg_test = min(max(1, int(round(len(neg_idx) * 0.2))), len(neg_idx) - 1)
 
     te_idx = np.concatenate([pos_idx[:n_pos_test], neg_idx[:n_neg_test]])
     tr_idx = np.concatenate([pos_idx[n_pos_test:], neg_idx[n_neg_test:]])
@@ -305,11 +299,16 @@ def _train_ddi(long_df):
     try:
         X_tr, y_tr, X_te, y_te, n_drugs, drugs = _build_ddi_dataset(long_df)
     except Exception as exc:
+        print(f"[ddi] dataset build failed: {exc}")
         return {"framework": "none", "error": f"dataset build failed: {exc}"}
 
     if len(X_tr) < 10 or len(X_te) < 3:
-        return {"framework": "none",
-                "error": f"too few samples: train={len(X_tr)} test={len(X_te)}"}
+        err = f"too few samples: train={len(X_tr)} test={len(X_te)}"
+        print(f"[ddi] {err}")
+        return {"framework": "none", "error": err}
+
+    print(f"[ddi] train pos={int(y_tr.sum())}/{len(y_tr)}  "
+          f"test pos={int(y_te.sum())}/{len(y_te)}")
 
     for fn in (_train_keras, _train_torch, _train_numpy_fallback):
         try:
@@ -320,9 +319,9 @@ def _train_ddi(long_df):
         except ImportError:
             continue
         except Exception as exc:
+            print(f"[ddi] {fn.__name__} failed: {exc}")
             return {"framework": fn.__name__, "error": str(exc)[:400]}
     return {"framework": "none", "error": "no framework available"}
-
 
 def _self_test(spark_result, wheel_result, ddi_result):
     assert spark_result["n_rows"] > 0, "DDI pair aggregation empty"
